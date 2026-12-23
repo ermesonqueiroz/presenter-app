@@ -1,0 +1,46 @@
+name: Build Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install SDL packages
+        shell: pwsh
+        run: |
+          & "$env:VCPKG_INSTALLATION_ROOT/vcpkg.exe" install sdl3 sdl3-ttf --triplet x64-windows
+
+      - name: Configure
+        shell: pwsh
+        run: |
+          cmake -S . -B build-win -G Ninja `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DVCPKG_TARGET_TRIPLET=x64-windows `
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build-win --config Release --parallel
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $output = "build-win/Release"
+          foreach ($file in @("presenter-app.exe", "SDL3.dll", "SDL3_ttf.dll", "assets/JetBrainsMono/JetBrainsMono-Bold.ttf")) {
+            if (-not (Test-Path (Join-Path $output $file))) {
+              throw "Missing runtime file: $file"
+            }
+          }
+          Compress-Archive -Path "build-win/Release/*" -DestinationPath "presenter-windows-x64.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: presenter-windows-x64
+          path: presenter-windows-x64.zip
+          if-no-files-found: error

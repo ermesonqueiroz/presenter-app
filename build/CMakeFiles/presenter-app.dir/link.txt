@@ -1,0 +1,1 @@
+/usr/bin/cc -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names "CMakeFiles/presenter-app.dir/src/main.c.o" -o Debug/presenter-app  -Wl,-rpath,/Users/ermeson/presenter-app/build/Debug Debug/libSDL3_ttf.0.3.0.dylib Debug/libSDL3.0.dylib

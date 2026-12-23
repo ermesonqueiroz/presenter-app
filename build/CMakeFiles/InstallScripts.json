@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/ermeson/presenter-app/build/cmake_install.cmake",
+		"/Users/ermeson/presenter-app/build/deps/SDL/cmake_install.cmake",
+		"/Users/ermeson/presenter-app/build/deps/SDL_ttf/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

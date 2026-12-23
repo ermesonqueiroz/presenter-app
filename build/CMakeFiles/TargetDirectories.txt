@@ -1,0 +1,11 @@
+/Users/ermeson/presenter-app/build/CMakeFiles/presenter-app.dir
+/Users/ermeson/presenter-app/build/CMakeFiles/edit_cache.dir
+/Users/ermeson/presenter-app/build/CMakeFiles/rebuild_cache.dir
+/Users/ermeson/presenter-app/build/deps/SDL/CMakeFiles/SDL3-shared.dir
+/Users/ermeson/presenter-app/build/deps/SDL/CMakeFiles/SDL3_test.dir
+/Users/ermeson/presenter-app/build/deps/SDL/CMakeFiles/SDL_uclibc.dir
+/Users/ermeson/presenter-app/build/deps/SDL/CMakeFiles/edit_cache.dir
+/Users/ermeson/presenter-app/build/deps/SDL/CMakeFiles/rebuild_cache.dir
+/Users/ermeson/presenter-app/build/deps/SDL_ttf/CMakeFiles/SDL3_ttf-shared.dir
+/Users/ermeson/presenter-app/build/deps/SDL_ttf/CMakeFiles/edit_cache.dir
+/Users/ermeson/presenter-app/build/deps/SDL_ttf/CMakeFiles/rebuild_cache.dir
